@@ -1,70 +1,87 @@
-# FantLab Backup
+# FantLab Backup — резервная копия оценок и отзывов
 
-Back up a FantLab user's ratings and reviews to dated, verifiable snapshots.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
+[![No dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](#требования)
 
-FantLab has no export button, so this script fetches the public ratings list
-and the public reviews list and stores them as JSON and CSV, together with the
-raw HTML. Each run checks its own counts against the totals FantLab reports,
-so a bad run fails loudly instead of writing a bad snapshot.
+Сохраните свои оценки и отзывы на FantLab себе, на свой компьютер — в снапшоты с датой, которые можно проверить.
 
-## What gets backed up
+**У FantLab нет кнопки «Экспорт».** Годы оценок и отзывов живут только на сайте: нет встроенного способа выгрузить их себе. Этот скрипт — такой способ: он берёт ваш публичный список оценок и публичный список отзывов и сохраняет их в JSON и CSV, вместе с исходным HTML.
 
-- Every rating: work, authors, type, year, score, date rated, and whether a
-  review exists.
-- Every published review, with its full text, date, and score.
-- A diff against the previous snapshot: new, changed, and removed ratings
-  and reviews.
+Каждый запуск сверяет собранное количество с итогами, которые показывает сам FantLab, — и если что-то не сошлось, громко падает, вместо того чтобы тихо записать плохой снапшот.
 
-Unpublished review drafts are not included: they live behind login and are
-not part of the public lists.
+> 🇬🇧 English version: [README.en.md](README.en.md)
 
-## Requirements
+## Что сохраняется
 
-- Python 3.12, standard library only. No third-party packages, no sign-in.
+- Все оценки: произведение, авторы, тип, год, оценка, дата и есть ли отзыв.
+- Все опубликованные отзывы — полностью, с текстом, датой и оценкой.
+- Разница с предыдущим снапшотом: новые, изменённые и удалённые оценки и отзывы.
 
-## Usage
+Неопубликованные черновики отзывов не сохраняются: они доступны только после входа и не входят в публичные списки.
+
+## Быстрый старт
 
 ```sh
-python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger --dry-run   # fetch and verify, write nothing
-python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger             # write a dated snapshot
+git clone https://github.com/spmuse/fantlab-backup.git
+cd fantlab-backup
+python3 scripts/fantlab_backup.py --user-id ВАШ_ID --dry-run
+python3 scripts/fantlab_backup.py --user-id ВАШ_ID
 ```
 
-`--user-id` is the numeric id in the profile URL
-(`https://fantlab.ru/user54173` → id `54173`) and is required;
-`--username` is the FantLab login, used only for display and for matching
-the review byline, and is optional. No user is hard-coded in the script:
-anyone can back up their own account by passing their own id.
+`--user-id` — числовой id из адреса профиля (`https://fantlab.ru/user54173` → id `54173`), обязателен; `--username` — логин на FantLab, нужен только для подписи и для сопоставления отзыва, необязателен. В скрипте не зашит ни один пользователь: любой может сделать копию своего аккаунта, подставив свой id.
 
-Snapshots go under `snapshots/<YYYY-MM-DD>/` and contain:
+Пример с реальным id:
 
-- `ratings.json` and `ratings.csv` — all ratings
-- `reviews.json` — all reviews with full text
-- `profile.json` — the totals reported by FantLab at backup time
-- `diff.json` — new, changed, and removed items since the previous snapshot
-- `raw/` — the fetched HTML, for re-parsing later
+```sh
+python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger --dry-run   # проверить, ничего не записывая
+python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger             # записать снапшот
+```
 
-Exit codes: 0 ok, 1 fetch or parse failure, 2 verification mismatch
-(collected counts do not match FantLab's totals). On a mismatch nothing is
-written to a snapshot directory; diagnostics go to `snapshots/failed/`.
+## Требования
 
-## Scheduling
+- Python 3.12, только стандартная библиотека. Никаких сторонних пакетов, никакого входа в аккаунт.
 
-A weekly run is enough for most readers. Example cron entry, Mondays at
-09:19:
+## Что внутри снапшота
+
+Снапшоты лежат в `snapshots/<ГГГГ-ММ-ДД>/`:
+
+- `ratings.json` и `ratings.csv` — все оценки
+- `reviews.json` — все отзывы с полным текстом
+- `profile.json` — итоги, которые FantLab показал на момент запуска
+- `diff.json` — новые, изменённые и удалённые записи с прошлого снапшота
+- `raw/` — скачанный HTML, чтобы можно было переразобрать позже
+
+Коды выхода: 0 — всё хорошо, 1 — ошибка загрузки или разбора, 2 — не сошлись количества с итогами FantLab. При несовпадении снапшот не записывается, а диагностика уходит в `snapshots/failed/`.
+
+## Расписание
+
+Большинству читателей хватит запуска раз в неделю. Пример для cron, по понедельникам в 09:19:
 
 ```cron
-19 9 * * 1 python3 /path/to/fantlab-backup/scripts/fantlab_backup.py --user-id 54173 --username webstranger
+19 9 * * 1 python3 /path/to/fantlab-backup/scripts/fantlab_backup.py --user-id ВАШ_ID
 ```
 
-## How it works
+## Как это работает — и как бережно относится к FantLab
 
-- Ratings come from `https://fantlab.ru/user<id>/marks`, 200 rows per page,
-  sorted by date (`sort=date`).
-- Reviews come from `https://fantlab.ru/user<id>/responses`, 50 per page,
-  with the full text inline in the list.
-- Requests are paced at about one per 1.2 seconds, with retries for
-  transient errors, and the run stops if the site starts returning errors.
+- Оценки — со страницы `https://fantlab.ru/user<id>/marks`, по 200 строк, по дате (`sort=date`).
+- Отзывы — со страницы `https://fantlab.ru/user<id>/responses`, по 50 на странице, текст прямо в списке.
+- Запросы идут не чаще одного в \~1,2 секунды, с повторами при временных ошибках, а при ошибках сайта запуск останавливается.
+- Скачиваются только публичные списки. Без логина и пароля, без личных данных, без неопубликованных черновиков.
 
-## License
+## Ещё и навык для AI Агентов (Muse, OpenClaw, гермес, Claude Code, codex, OpenCode,  Aider etc.)
 
-MIT. See `LICENSE`.
+`SKILL.md` и `skill.yaml` описывают ту же резервную копию как навык для AI-агентов, который можно переиспользовать: собрать снапшот, сверить его с итогами FantLab, сохранить в папку с датой и сравнить с предыдущим. Если вы пользуетесь одним из этих агентов, навык — документированный способ запускать это; скрипт работает и сам по себе.
+
+## Ограничения
+
+- Только публичные оценки и опубликованные отзывы. Полки, пометки и неопубликованные черновики не сохраняются.
+- Если FantLab изменит разметку страниц, запуск упадёт на проверке, а не запишет молча неверные данные — так задумано. Откройте issue с датой и текстом ошибки.
+
+## См. также
+
+- [Time-Aware Rating](https://github.com/spmuse/time-aware-rating) — companion-навык: ранжирует ваши книжные серии по time-aware рейтингу (оценка последней книги × коэффициент давности) и находит книги, похожие на заданную, используя снапшот `ratings.json`, который делает эта резервная копия. Сначала бэкап, потом рейтинг.
+
+## Лицензия
+
+MIT. См. `LICENSE`.
