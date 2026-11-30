@@ -75,9 +75,21 @@ tags:
 
 - Keep every snapshot, because each one is small and the history is the point of the backup.
 
+## Mirror to Google Drive
+
+- After a snapshot verifies, mirror it to the "FantLab Backups" folder in Google Drive (sergsagent@gmail.com account) with `sh ~/workspace/custom-skills/fantlab-backup/scripts/mirror_to_drive.sh <snapshot-dir>` — it creates the date subfolder and uploads the 5 data files. Re-running is safe: files already in Drive are skipped.
+
+- Upload only ratings.json, reviews.json, ratings.csv, profile.json, diff.json. Never upload the raw/ folder — the fetched HTML stays local.
+
+- The Drive folder id for "FantLab Backups" is recorded in the script; if the folder is ever recreated, update the id there.
+
+- The weekly Monday run mirrors the new snapshot the same day; a failed mirror is reported like a failed backup.
+
 ## Schedule and report
 
 - Run the backup weekly on Mondays about 9:19am EST, folded into the existing weekly completed books check.
+
+- Mirror each new snapshot to Google Drive the same day; report a failed mirror.
 
 - Run it on demand whenever the user asks for a fresh snapshot.
 
