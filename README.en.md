@@ -71,7 +71,7 @@ A weekly run is enough for most readers. Example cron entry, Mondays at 09:19:
 
 ## Also a skill for AI agents (Muse, OpenClaw, Hermes, Claude Code, Codex, OpenCode, Aider, etc.)
 
-`SKILL.md` and `skill.yaml` describe the same backup as a reusable skill for AI agents: collect a snapshot, verify it against FantLab's totals, store it under a dated folder, and diff it against the previous one. If you use one of these agents, the skill is the documented way to run it; the script works on its own too.
+`SKILL.md` (with YAML metadata in its frontmatter) describes the same backup as a reusable skill for AI agents: collect a snapshot, verify it against FantLab's totals, store it under a dated folder, and diff it against the previous one. If you use one of these agents, the skill is the documented way to run it; the script works on its own too.
 
 ## Limitations
 

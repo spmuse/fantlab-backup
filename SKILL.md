@@ -1,3 +1,18 @@
+---
+name: fantlab-backup
+title: FantLab Backup
+description: "Periodically snapshot a FantLab user's ratings and reviews as a diffable backup, and verify each snapshot against the site totals."
+category: productivity
+include_in_prompt: false
+license: MIT
+repository: https://github.com/spmuse/fantlab-backup
+tags:
+  - fantlab
+  - backup
+  - ratings
+  - reviews
+---
+
 # FantLab Backup
 
 ## Collect a snapshot
