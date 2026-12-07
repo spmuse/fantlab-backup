@@ -172,6 +172,39 @@ def fetch(url: str) -> str:
 # HTML parsing helpers
 # ---------------------------------------------------------------------------
 
+
+def _extract_title(text: str):
+    """Extract the title from a «...»-quoted cell/section text.
+
+    Returns (title, quote_start, resume) where resume is the index just
+    after the closing quote, or None if no «...» is present.
+
+    The old regex «(.+?)» stopped at the first », truncating titles whose
+    own text contains a nested «...» quote. Depth tracking stops at the »
+    that closes the outermost quote. Two FantLab quirks are handled:
+    - bilingual «RU» / «EN» titles: the first » closes the first segment,
+      so the Russian part is returned, as before;
+    - titles FantLab itself renders with the outer quote unclosed
+      («X «Y» [type]...): depth never returns to 0, so the title runs
+      through the last » seen, keeping the inner closing quote.
+    """
+    start = text.find("«")
+    if start < 0:
+        return None
+    depth = 0
+    last_close = None
+    for i in range(start, len(text)):
+        if text[i] == "«":
+            depth += 1
+        elif text[i] == "»":
+            depth -= 1
+            last_close = i
+            if depth == 0:
+                return (text[start + 1:i], start, i + 1)
+    if last_close is not None:
+        return (text[start + 1:last_close + 1], start, last_close + 1)
+    return None
+
 def _clean(text: str) -> str:
     """Collapse whitespace and unescape HTML entities."""
     return re.sub(r"\s+", " ", htmlmod.unescape(text)).strip()
@@ -273,13 +306,13 @@ def parse_marks_page(html: str, page_no: int) -> list[dict]:
         work_id = int(re.search(r"/work(\d+)", work_links[0]).group(1))
         # Cell text looks like: '1.  Михаил Ланцов «Наследник империи. Том 3» [роман], 2026 г.'
         text = work_cell["text"]
-        title_m = re.search(r"«(.+?)»", text)
-        if not title_m:
+        extracted = _extract_title(text)
+        if not extracted:
             raise BackupError(f"marks page {page_no}: no «title» in {text!r}")
-        title = title_m.group(1)
-        authors = _clean(re.sub(r"^\d+\.\s*", "", text[: title_m.start()])).rstrip(",")
-        type_m = re.search(r"\[([^\]]+)\]", text[title_m.end():])
-        year_m = re.search(r"(\d{4})\s*г\.", text[title_m.end():])
+        title, title_start, resume = extracted
+        authors = _clean(re.sub(r"^\d+\.\s*", "", text[:title_start])).rstrip(",")
+        type_m = re.search(r"\[([^\]]+)\]", text[resume:])
+        year_m = re.search(r"(\d{4})\s*г\.", text[resume:])
         try:
             score = int(score_cell["text"])
         except ValueError as exc:
@@ -430,11 +463,11 @@ class _ResponsesParser(HTMLParser):
                 self._in_spoiler = False
             text = _clean("".join(self._buf))
             if self._section == "work":
-                tm = re.search(r"«(.+?)»", text)
+                tm = _extract_title(text)
                 if not tm:
                     raise BackupError(f"review without «title»: {text!r}")
-                self._cur["title"] = tm.group(1)
-                self._cur["authors"] = _clean(text[: tm.start()]).rstrip(",")
+                self._cur["title"] = tm[0]
+                self._cur["authors"] = _clean(text[: tm[1]]).rstrip(",")
             elif self._section == "autor":
                 dm = re.search(r",\s*(.+)$", text)
                 if not dm:
