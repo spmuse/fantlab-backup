@@ -38,6 +38,14 @@ python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger --dry-r
 python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger             # записать снапшот
 ```
 
+## Установка как навык для AI-агента
+
+```sh
+npx skills add spmuse/fantlab-backup
+```
+
+Подходит для Muse, Codex, Cursor и других агентов, поддерживаемых skills.sh. Скрипт также работает сам по себе: Python 3.12, только стандартная библиотека.
+
 ## Требования
 
 - Python 3.12, только стандартная библиотека. Никаких сторонних пакетов, никакого входа в аккаунт.

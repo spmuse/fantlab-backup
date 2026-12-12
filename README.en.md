@@ -38,6 +38,14 @@ python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger --dry-r
 python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger             # write a dated snapshot
 ```
 
+## Install as an agent skill
+
+```sh
+npx skills add spmuse/fantlab-backup
+```
+
+Works with Claude Code, Codex, Cursor and other agents supported by skills.sh. The script also runs standalone with Python 3.12, standard library only.
+
 ## Requirements
 
 - Python 3.12, standard library only. No third-party packages, no sign-in.

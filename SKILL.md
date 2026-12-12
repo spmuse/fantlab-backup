@@ -17,11 +17,11 @@ tags:
 
 ## Collect a snapshot
 
-- Run the helper script at `~/workspace/custom-skills/fantlab-backup/scripts/fantlab_backup.py` with `python3` and no extra dependencies.
+- Run the helper script at `scripts/fantlab_backup.py` in this skill folder with `python3` and no extra dependencies.
 
 - Pass `--user-id` with the FantLab numeric user id (required) and `--username` with the FantLab login (optional, used only for display and for matching the review byline). No user is hard-coded in the script or the skill: the id is the number in the profile URL, e.g. `https://fantlab.ru/user54173` is id `54173`.
 
-- Pass `--out` with the dated snapshot folder when you want a location other than the default.
+- Pass `--out <snapshot-root>` with the snapshot folder, e.g. `--out ./snapshots` relative to the working directory, so snapshots land in a portable location you choose.
 
 - Pass `--dry-run` first when you only want to check that the pages still parse, and expect no files to be written.
 
@@ -67,7 +67,7 @@ tags:
 
 ## Store and compare
 
-- Store each snapshot under `~/workspace/fantlab-backup/snapshots/<YYYY-MM-DD>/` with `ratings.json`, `reviews.json`, `ratings.csv`, `profile.json`, `diff.json`, and a `raw/` folder holding the fetched HTML.
+- Store each snapshot under `<snapshot-root>/<YYYY-MM-DD>/` (the `--out` folder, e.g. `./snapshots/<YYYY-MM-DD>/`) with `ratings.json`, `reviews.json`, `ratings.csv`, `profile.json`, `diff.json`, and a `raw/` folder holding the fetched HTML.
 
 - Never overwrite a previous snapshot, and use a new dated folder when a folder for today already exists.
 
@@ -77,7 +77,7 @@ tags:
 
 ## Mirror to Google Drive
 
-- After a snapshot verifies, mirror it to the "FantLab Backups" folder in Google Drive (sergsagent@gmail.com account) with `sh ~/workspace/custom-skills/fantlab-backup/scripts/mirror_to_drive.sh <snapshot-dir>` — it creates the date subfolder and uploads the 5 data files. Re-running is safe: files already in Drive are skipped.
+- After a snapshot verifies, mirror it to the "FantLab Backups" folder in Google Drive (sergsagent@gmail.com account) with `sh scripts/mirror_to_drive.sh <snapshot-dir>` from this skill folder — it creates the date subfolder and uploads the 5 data files. Re-running is safe: files already in Drive are skipped.
 
 - Upload only ratings.json, reviews.json, ratings.csv, profile.json, diff.json. Never upload the raw/ folder — the fetched HTML stays local.
 
