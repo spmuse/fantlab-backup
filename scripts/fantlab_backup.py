@@ -3,7 +3,7 @@
 
 Downloads the public ratings list and the full review texts from
 fantlab.ru and stores one dated snapshot per run under
-~/workspace/fantlab-backup/snapshots/<YYYY-MM-DD>/.
+~/fantlab-backup/snapshots/<YYYY-MM-DD>/.
 
 The FantLab user is supplied on the command line (--user-id, and
 optionally --username); nothing about a particular user is hard-coded.
@@ -12,15 +12,15 @@ Standard library only (urllib + html.parser). No sign-in is needed:
 the ratings list, the reviews list and the profile page are public.
 
 Usage:
-    python3 fantlab_backup.py --user-id 54173 [--username webstranger]
+    python3 fantlab_backup.py --user-id 12345 [--username yourlogin]
                               [--out DIR] [--dry-run]
                               [--max-pages N] [--resolve-permalinks]
 
   --user-id N          FantLab numeric user id (required). Example: the
-                       user at https://fantlab.ru/user54173 has id 54173.
+                       user at https://fantlab.ru/user12345 has id 12345.
   --username NAME      FantLab login name, used only for display and for
                        matching the author byline (optional).
-  --out DIR            snapshot root (default ~/workspace/fantlab-backup/snapshots)
+  --out DIR            snapshot root (default ~/fantlab-backup/snapshots)
   --dry-run            fetch and parse everything, verify counts, write nothing
   --max-pages N        fetch at most N pages of each list (smoke test only)
   --resolve-permalinks also fetch each reviewed work page to resolve the
@@ -106,7 +106,7 @@ USER_AGENT = (
     "https://github.com/spmuse/fantlab-backup)"
 )
 
-DEFAULT_OUT = Path("~/workspace/fantlab-backup/snapshots").expanduser()
+DEFAULT_OUT = Path("~/fantlab-backup/snapshots").expanduser()
 
 RUSSIAN_MONTHS = {
     "января": 1, "февраля": 2, "марта": 3, "апреля": 4,
@@ -727,8 +727,8 @@ def collect(user_id: int, username: str, max_pages: int | None,
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Back up FantLab ratings and reviews.")
     ap.add_argument("--user-id", type=int, required=True,
-                    help="FantLab numeric user id, e.g. 54173 for "
-                    "https://fantlab.ru/user54173")
+                    help="FantLab numeric user id, e.g. 12345 for "
+                    "https://fantlab.ru/user12345")
     ap.add_argument("--username", default="",
                     help="FantLab login name, used only for display and "
                     "for matching the review byline (optional)")
