@@ -29,13 +29,13 @@ python3 scripts/fantlab_backup.py --user-id ВАШ_ID --dry-run
 python3 scripts/fantlab_backup.py --user-id ВАШ_ID
 ```
 
-`--user-id` — числовой id из адреса профиля (`https://fantlab.ru/user54173` → id `54173`), обязателен; `--username` — логин на FantLab, нужен только для подписи и для сопоставления отзыва, необязателен. В скрипте не зашит ни один пользователь: любой может сделать копию своего аккаунта, подставив свой id.
+`--user-id` — числовой id из адреса профиля (`https://fantlab.ru/user12345` → id `12345`), обязателен; `--username` — логин на FantLab, нужен только для подписи и для сопоставления отзыва, необязателен. В скрипте не зашит ни один пользователь: любой может сделать копию своего аккаунта, подставив свой id.
 
 Пример с реальным id:
 
 ```sh
-python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger --dry-run   # проверить, ничего не записывая
-python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger             # записать снапшот
+python3 scripts/fantlab_backup.py --user-id 12345 --username yourlogin --dry-run   # проверить, ничего не записывая
+python3 scripts/fantlab_backup.py --user-id 12345 --username yourlogin             # записать снапшот
 ```
 
 ## Установка как навык для AI-агента

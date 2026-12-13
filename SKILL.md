@@ -19,7 +19,7 @@ tags:
 
 - Run the helper script at `scripts/fantlab_backup.py` in this skill folder with `python3` and no extra dependencies.
 
-- Pass `--user-id` with the FantLab numeric user id (required) and `--username` with the FantLab login (optional, used only for display and for matching the review byline). No user is hard-coded in the script or the skill: the id is the number in the profile URL, e.g. `https://fantlab.ru/user54173` is id `54173`.
+- Pass `--user-id` with the FantLab numeric user id (required) and `--username` with the FantLab login (optional, used only for display and for matching the review byline). No user is hard-coded in the script or the skill: the id is the number in the profile URL, e.g. `https://fantlab.ru/user12345` is id `12345`.
 
 - Pass `--out <snapshot-root>` with the snapshot folder, e.g. `--out ./snapshots` relative to the working directory, so snapshots land in a portable location you choose.
 

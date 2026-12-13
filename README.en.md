@@ -29,13 +29,13 @@ python3 scripts/fantlab_backup.py --user-id YOUR_ID --dry-run
 python3 scripts/fantlab_backup.py --user-id YOUR_ID
 ```
 
-`--user-id` is the numeric id in the profile URL (`https://fantlab.ru/user54173` → id `54173`) and is required; `--username` is the FantLab login, used only for display and for matching the review byline, and is optional. No user is hard-coded in the script: anyone can back up their own account by passing their own id.
+`--user-id` is the numeric id in the profile URL (`https://fantlab.ru/user12345` → id `12345`) and is required; `--username` is the FantLab login, used only for display and for matching the review byline, and is optional. No user is hard-coded in the script: anyone can back up their own account by passing their own id.
 
 Example with a real id:
 
 ```sh
-python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger --dry-run   # fetch and verify, write nothing
-python3 scripts/fantlab_backup.py --user-id 54173 --username webstranger             # write a dated snapshot
+python3 scripts/fantlab_backup.py --user-id 12345 --username yourlogin --dry-run   # fetch and verify, write nothing
+python3 scripts/fantlab_backup.py --user-id 12345 --username yourlogin             # write a dated snapshot
 ```
 
 ## Install as an agent skill
