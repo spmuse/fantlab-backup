@@ -64,10 +64,10 @@ Exit codes: 0 ok, 1 fetch or parse failure, 2 verification mismatch (collected c
 
 ## Scheduling
 
-A weekly run is enough for most readers. Example cron entry, Mondays at 09:19:
+A weekly run is enough for most readers. Example cron entry (weekly, Monday morning):
 
 ```cron
-19 9 * * 1 python3 /path/to/fantlab-backup/scripts/fantlab_backup.py --user-id YOUR_ID
+0 9 * * 1 python3 /path/to/fantlab-backup/scripts/fantlab_backup.py --user-id YOUR_ID
 ```
 
 ## How it works — and how it treats FantLab gently
