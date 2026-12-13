@@ -75,21 +75,11 @@ tags:
 
 - Keep every snapshot, because each one is small and the history is the point of the backup.
 
-## Mirror to Google Drive
-
-- After a snapshot verifies, mirror it to the "FantLab Backups" folder in Google Drive (sergsagent@gmail.com account) with `sh scripts/mirror_to_drive.sh <snapshot-dir>` from this skill folder — it creates the date subfolder and uploads the 5 data files. Re-running is safe: files already in Drive are skipped.
-
-- Upload only ratings.json, reviews.json, ratings.csv, profile.json, diff.json. Never upload the raw/ folder — the fetched HTML stays local.
-
-- The Drive folder id for "FantLab Backups" is recorded in the script; if the folder is ever recreated, update the id there.
-
-- The weekly Monday run mirrors the new snapshot the same day; a failed mirror is reported like a failed backup.
+- Copy snapshots to any cloud storage you choose if you want an off-machine copy; the five data files are enough, and the `raw/` HTML can stay local.
 
 ## Schedule and report
 
-- Run the backup weekly on Mondays about 9:19am EST, folded into the existing weekly completed books check.
-
-- Mirror each new snapshot to Google Drive the same day; report a failed mirror.
+- Run the backup on a weekly schedule, e.g. a weekly cron entry, so the history stays current without manual runs.
 
 - Run it on demand whenever the user asks for a fresh snapshot.
 
@@ -98,12 +88,6 @@ tags:
 - Stay quiet on a routine successful run when the user did not ask for a report, and log the run instead.
 
 - Alert the user on any failed run, and say what failed and what still needs checking.
-
-## Available connectors
-
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
 
 ## Websites
 

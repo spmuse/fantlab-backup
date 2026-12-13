@@ -64,10 +64,10 @@ npx skills add spmuse/fantlab-backup
 
 ## Расписание
 
-Большинству читателей хватит запуска раз в неделю. Пример для cron, по понедельникам в 09:19:
+Большинству читателей хватит запуска раз в неделю. Пример для cron (еженедельно, в понедельник утром):
 
 ```cron
-19 9 * * 1 python3 /path/to/fantlab-backup/scripts/fantlab_backup.py --user-id ВАШ_ID
+0 9 * * 1 python3 /path/to/fantlab-backup/scripts/fantlab_backup.py --user-id ВАШ_ID
 ```
 
 ## Как это работает — и как бережно относится к FantLab
